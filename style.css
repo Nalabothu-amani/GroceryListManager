@@ -1,0 +1,49 @@
+/* ===== Design tokens ===== */
+:root{--g:#16a34a;--g2:#22c55e;--bg:#eef7f0;--glass:rgba(255,255,255,.65);--bd:rgba(255,255,255,.6);--tx:#1f2937;--sh:0 8px 32px rgba(22,101,52,.12)}
+[data-bs-theme=dark]{--bg:#0b1410;--glass:rgba(30,41,38,.6);--bd:rgba(255,255,255,.08);--tx:#e5e7eb;--sh:0 8px 32px rgba(0,0,0,.4)}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;transition:background .3s,color .3s}
+/* Decorative blurred background */
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1}
+.b1{width:420px;height:420px;background:#22c55e;top:-120px;left:-100px}
+.b2{width:380px;height:380px;background:#facc15;bottom:-120px;right:-80px}
+/* Glassmorphism */
+.glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);box-shadow:var(--sh)}
+.card-x{border-radius:20px}
+.modal-content.card-x{background:var(--bg);color:var(--tx)}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;display:grid;place-items:center}
+.btn-icon{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--glass);color:var(--tx)}
+.btn{border-radius:12px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-success{background:linear-gradient(135deg,var(--g),var(--g2));border:0}
+.form-control,.form-select,.input-group-text{border-radius:12px}
+/* Stat cards */
+.stat{border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;transition:transform .25s;animation:up .5s both}
+.stat:hover{transform:translateY(-4px)}
+.stat i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--g),var(--g2))}
+.stat small{opacity:.7;display:block;font-size:.72rem}.stat b{font-size:1.1rem}
+/* Product info box */
+.info-box{border-radius:14px;padding:12px;background:rgba(34,197,94,.12);display:flex;gap:12px;align-items:center;animation:up .3s}
+.emoji{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.9rem;background:linear-gradient(135deg,rgba(34,197,94,.25),rgba(250,204,21,.25));flex:none}
+/* Cart items */
+.item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;margin-bottom:10px;border:1px solid var(--bd);background:var(--glass);transition:.25s;animation:up .35s both}
+.item:hover{transform:translateX(4px);box-shadow:var(--sh)}
+.item.done{background:rgba(34,197,94,.18);border-color:var(--g2)}
+.item.done .nm,.item.done .tot{text-decoration:line-through;color:var(--g)}
+.item .form-check-input{width:1.3rem;height:1.3rem;cursor:pointer}
+.item .meta{flex:1;min-width:0}.nm{font-weight:600}
+.item .tot{font-weight:700;min-width:70px;text-align:right}
+.empty{text-align:center;padding:40px 0;opacity:.6}
+/* Bill */
+.bill-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.92rem}
+.bill-row.grand{font-size:1.25rem;font-weight:700;color:var(--g);border-top:2px dashed var(--g2);margin-top:6px;padding-top:12px}
+.disc{width:64px}.summary-list{max-height:220px;overflow:auto;font-size:.85rem}
+.summary-list div{display:flex;justify-content:space-between;padding:3px 0}
+.invalid-msg{color:#dc2626;font-size:.78rem;min-height:1em}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:575px){.item{flex-wrap:wrap}.item .tot{min-width:auto}}
+/* Print: show only the bill */
+@media print{
+  .no-print,.blob,.no-print-input input{display:none!important}
+  body{background:#fff;color:#000}.glass{box-shadow:none;backdrop-filter:none;background:#fff}
+  .col-lg-4{width:100%}.summary-list{max-height:none}
+}
